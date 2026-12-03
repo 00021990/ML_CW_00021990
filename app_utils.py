@@ -1,0 +1,27 @@
+"""Shared helpers for the Streamlit app: cached loading of data, model and results."""
+import json
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+ROOT = Path(__file__).parent
+DATA = ROOT / 'data' / 'processed' / 'crashes_model_ready.parquet'
+MODELS = ROOT / 'models'
+
+TRAIN_END, VAL_END = '2026-07-01', '2026-09-01'
+
+
+@st.cache_data(show_spinner='Loading crash data...')
+def load_data() -> pd.DataFrame:
+    df = pd.read_parquet(DATA)
+    df['CRASH_DATE'] = pd.to_datetime(df['CRASH_DATE'])
+    df['split'] = 'train'
+    df.loc[df.CRASH_DATE >= TRAIN_END, 'split'] = 'validation'
+    df.loc[df.CRASH_DATE >= VAL_END, 'split'] = 'test'
+    return df
+
+
+def sidebar_note():
+    st.sidebar.markdown('---')
+    st.sidebar.caption('Data: City of Chicago Data Portal — Traffic Crashes (Crashes + People), Jan 2025 – Dec 2026.')

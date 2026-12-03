@@ -14,3 +14,8 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+# Course materials and the report are not part of the code repository
+What_we_learned/
+report/
+# Staged snapshots used to build the app step by step (not part of the repo)
+app_stages/
