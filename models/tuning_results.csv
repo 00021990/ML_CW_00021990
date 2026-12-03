@@ -1,0 +1,5 @@
+model,best_params,val_PR_AUC,fit_time_s
+Logistic Regression,{'C': 0.01},0.5937,32
+Decision Tree,"{'max_depth': 14, 'min_samples_leaf': 100}",0.5881,24
+Random Forest,"{'max_depth': 20, 'max_features': 'sqrt', 'min_samples_leaf': 5}",0.6134,149
+XGBoost,"{'learning_rate': 0.05, 'max_depth': 6}",0.6233,46

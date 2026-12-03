@@ -1,0 +1,21 @@
+model,params,val_PR_AUC
+Logistic Regression,{'model__C': 0.01},0.5936791989492483
+Logistic Regression,{'model__C': 0.1},0.5930232337924987
+Logistic Regression,{'model__C': 1},0.5924559470560407
+Logistic Regression,{'model__C': 10},0.5923621149600091
+Decision Tree,"{'model__max_depth': 6, 'model__min_samples_leaf': 20}",0.567737104514166
+Decision Tree,"{'model__max_depth': 6, 'model__min_samples_leaf': 100}",0.5673181390312093
+Decision Tree,"{'model__max_depth': 10, 'model__min_samples_leaf': 20}",0.5797696297186146
+Decision Tree,"{'model__max_depth': 10, 'model__min_samples_leaf': 100}",0.5874274893322791
+Decision Tree,"{'model__max_depth': 14, 'model__min_samples_leaf': 20}",0.5565141487850572
+Decision Tree,"{'model__max_depth': 14, 'model__min_samples_leaf': 100}",0.5881167514805309
+Random Forest,"{'model__max_depth': 12, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 5}",0.6096940949073025
+Random Forest,"{'model__max_depth': 12, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 20}",0.6094196006810618
+Random Forest,"{'model__max_depth': 20, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 5}",0.6134011981985543
+Random Forest,"{'model__max_depth': 20, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 20}",0.6121254369241946
+XGBoost,"{'model__learning_rate': 0.05, 'model__max_depth': 4}",0.618263385893946
+XGBoost,"{'model__learning_rate': 0.05, 'model__max_depth': 6}",0.6233090349773825
+XGBoost,"{'model__learning_rate': 0.05, 'model__max_depth': 8}",0.6211547081614586
+XGBoost,"{'model__learning_rate': 0.1, 'model__max_depth': 4}",0.6221409509522472
+XGBoost,"{'model__learning_rate': 0.1, 'model__max_depth': 6}",0.620537903705244
+XGBoost,"{'model__learning_rate': 0.1, 'model__max_depth': 8}",0.6129158919361242
