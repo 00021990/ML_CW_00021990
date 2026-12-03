@@ -1,0 +1,16 @@
+# Exact versions used to build and run the notebook and the app (Python 3.12 / 3.13).
+# Pinned so the saved model (models/final_model.joblib) loads with the same library versions.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+xgboost==3.4.1
+scipy==1.18.1
+pyarrow==26.0.1
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+streamlit==1.68.0
+# notebook only
+jupyter==1.1.1
+ipykernel==7.4.0

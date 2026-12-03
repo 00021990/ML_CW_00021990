@@ -1,0 +1,16 @@
+# Raw portal exports (~310 MB) are too large for GitHub. Download them (see README) into data/.
+data/*.csv
+data/raw/
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
