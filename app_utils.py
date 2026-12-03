@@ -22,6 +22,22 @@ def load_data() -> pd.DataFrame:
     return df
 
 
+@st.cache_data
+def load_meta() -> dict:
+    return json.loads((MODELS / 'model_meta.json').read_text())
+
+
+@st.cache_data
+def load_results():
+    return {
+        'test': pd.read_csv(MODELS / 'test_results.csv'),
+        'tuning': pd.read_csv(MODELS / 'tuning_results.csv'),
+        'grid': pd.read_csv(MODELS / 'grid_details.csv'),
+        'pred': pd.read_parquet(MODELS / 'test_predictions.parquet'),
+        'importance': pd.read_csv(MODELS / 'permutation_importance.csv', index_col=0),
+    }
+
+
 def sidebar_note():
     st.sidebar.markdown('---')
     st.sidebar.caption('Data: City of Chicago Data Portal — Traffic Crashes (Crashes + People), Jan 2025 – Dec 2026.')
