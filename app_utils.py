@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+import joblib
 import pandas as pd
 import streamlit as st
 
@@ -25,6 +26,18 @@ def load_data() -> pd.DataFrame:
 @st.cache_data
 def load_meta() -> dict:
     return json.loads((MODELS / 'model_meta.json').read_text())
+
+
+@st.cache_resource(show_spinner='Loading model...')
+def load_model():
+    """Rebuild the final pipeline: the fitted preprocessor (joblib) + the XGBoost model saved in XGBoost's
+    native JSON format, which is portable across operating systems and Python versions (pickled boosters are not)."""
+    from sklearn.pipeline import Pipeline
+    from xgboost import XGBClassifier
+    pre = joblib.load(MODELS / 'final_preprocessor.joblib')
+    clf = XGBClassifier()
+    clf.load_model(MODELS / 'final_xgb_model.json')
+    return Pipeline([('pre', pre), ('model', clf)])
 
 
 @st.cache_data
