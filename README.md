@@ -14,7 +14,7 @@ It predicts whether a traffic crash in Chicago involves at least one injury, usi
 ├── data/
 │   ├── *.csv                     # the two portal CSV exports (not in git, see "Data" below)
 │   └── processed/                # crashes_model_ready.parquet, written by the notebook, used by the app
-├── models/                       # final_model.joblib, model_meta.json, test results, predictions, importances
+├── models/                       # final_preprocessor.joblib + final_xgb_model.json, model_meta.json, test results, predictions, importances
 ├── reports/figures/              # figures exported by the notebook (used in the report)
 ├── requirements.txt              # pinned dependencies
 ├── Dockerfile                    # full containerisation of the app
@@ -48,7 +48,7 @@ pip install -r requirements.txt
 ```bash
 jupyter notebook crash_injury_analysis.ipynb
 ```
-Run all cells (about 15–25 minutes on a laptop; the grid searches take most of the time). The notebook rewrites `data/processed/`, `models/` and `reports/figures/`.
+Run all cells (about 10–20 minutes on a laptop; the grid searches take most of the time). The notebook rewrites `data/processed/`, `models/` and `reports/figures/`.
 
 ## Run the app
 ```bash
