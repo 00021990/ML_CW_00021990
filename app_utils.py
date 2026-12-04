@@ -51,6 +51,38 @@ def load_results():
     }
 
 
+def build_pipeline(model_name: str, params: dict, cat_features: list, num_features: list, scale_pos_weight: float = 1.0):
+    """Same preprocessing as the notebook: one-hot + scaling for the linear model, ordinal codes for trees."""
+    from sklearn.compose import ColumnTransformer
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.impute import SimpleImputer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
+    from sklearn.tree import DecisionTreeClassifier
+    from xgboost import XGBClassifier
+
+    if model_name == 'Logistic Regression':
+        pre = ColumnTransformer([
+            ('num', Pipeline([('impute', SimpleImputer(strategy='median')), ('scale', StandardScaler())]), num_features),
+            ('cat', Pipeline([('impute', SimpleImputer(strategy='most_frequent')),
+                              ('onehot', OneHotEncoder(handle_unknown='infrequent_if_exist', min_frequency=50))]), cat_features)])
+        model = LogisticRegression(max_iter=3000, class_weight='balanced', **params)
+    else:
+        pre = ColumnTransformer([
+            ('num', SimpleImputer(strategy='median'), num_features),
+            ('cat', Pipeline([('impute', SimpleImputer(strategy='most_frequent')),
+                              ('ordinal', OrdinalEncoder(handle_unknown='use_encoded_value', unknown_value=-1))]), cat_features)])
+        if model_name == 'Decision Tree':
+            model = DecisionTreeClassifier(class_weight='balanced', random_state=42, **params)
+        elif model_name == 'Random Forest':
+            model = RandomForestClassifier(class_weight='balanced_subsample', n_jobs=-1, random_state=42, **params)
+        else:
+            model = XGBClassifier(scale_pos_weight=scale_pos_weight, subsample=0.8, colsample_bytree=0.8, tree_method='hist',
+                                  eval_metric='aucpr', n_jobs=-1, random_state=42, **params)
+    return Pipeline([('pre', pre), ('model', model)])
+
+
 def sidebar_note():
     st.sidebar.markdown('---')
     st.sidebar.caption('Data: City of Chicago Data Portal — Traffic Crashes (Crashes + People), Jan 2025 – Dec 2026.')
