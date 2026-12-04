@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#d62728"
+base = "light"
+
+[server]
+maxUploadSize = 50
